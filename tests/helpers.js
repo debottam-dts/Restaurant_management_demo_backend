@@ -1,6 +1,6 @@
 // Shared test harness. Tests run against a SEPARATE database (default: restaurant_test) and never
 // touch your real data. Real e-mails are never sent: the mailer is replaced by an in-memory outbox.
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '..', '.env'), quiet: true }); // works from any folder
 process.env.NODE_ENV = 'test';
 process.env.DB_NAME = process.env.TEST_DB_NAME || 'restaurant_test';
 process.env.TRUST_PROXY = '1'; // lets each test actor use its own fake client IP (X-Forwarded-For)
@@ -32,10 +32,14 @@ const PASSWORD = 'Str0ng!Pass';
 let server, base;
 const createdEmails = [];
 
-async function start() {
+async function prepare() {
   await sequelize.ensureDatabase();
   await sequelize.sync();
   await require('../src/config/migrate')(sequelize);
+}
+
+async function start() {
+  await prepare();
   const app = require('../src/app');
   await new Promise((r) => { server = app.listen(0, r); });
   base = `http://127.0.0.1:${server.address().port}`;
@@ -87,4 +91,4 @@ async function newUser(opts = {}) {
   return u;
 }
 
-module.exports = { sequelize, models, start, stop, api, newUser, outbox, lastMail, mailCount, rnd, phone, ip, email, PASSWORD };
+module.exports = { sequelize, models, prepare, start, stop, api, newUser, outbox, lastMail, mailCount, rnd, phone, ip, email, PASSWORD };
