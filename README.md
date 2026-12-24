@@ -89,3 +89,14 @@ src/
 
 All data is scoped to the logged-in account. Mobile numbers must be 10 digits and unique across the owner's account,
 staff and customers.
+
+## Tests
+
+```bash
+npm test
+```
+
+Runs the automated API tests (about 300, roughly 100 seconds). They use a separate database
+(`restaurant_test`, created automatically; override with `TEST_DB_NAME`) and never touch your real
+data. The suite refuses to run against a database whose name does not contain `test`. No real e-mails
+are sent. Run one file with `node --test tests/orders.test.js`.

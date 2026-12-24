@@ -14,7 +14,7 @@ const rules = (optional) => {
     o(body('price').isFloat({ min: 0.01, max: 100000 }).withMessage('Price must be between 0.01 and 100000.').toFloat()),
     o(body('makingCost').isFloat({ min: 0, max: 100000 }).withMessage('Making cost must be between 0 and 100000.').toFloat()),
     body('description').optional({ values: 'null' }).trim().isLength({ max: 500 }).withMessage('Description is too long (max 500).'),
-    body('prepTime').optional({ values: 'falsy' }).isInt({ min: 1, max: 240 }).withMessage('Prep time must be 1–240 minutes.').toInt(),
+    body('prepTime').optional({ values: 'null' }).isInt({ min: 1, max: 240 }).withMessage('Prep time must be 1–240 minutes.').toInt(),
     body('imageUrl').optional({ values: 'falsy' }).isURL({ protocols: ['http', 'https'] }).withMessage('Enter a valid http(s) URL.').isLength({ max: 500 }),
     body('isVeg').optional().isBoolean().withMessage('Invalid value.').toBoolean(),
     body('isAvailable').optional().isBoolean().withMessage('Invalid value.').toBoolean(),
